@@ -845,7 +845,13 @@ const CHEMICALS = [
       } },
     // MX catalog: 29237701 (400 mL cartridge, 23 uses) replaces BR 29078542 (450 mL).
     { sap: '29237701', desc: 'ADHESIVE SIKAPOWER 1200 400 mL',        unit: 'EA',  calcQty: (s, d, lay) => s.Bonding > 0 ? Math.ceil(lay.maxLength * 120e-6 * 23.33 * s.Bonding) : 0 },
-    { sap: '29035907', desc: 'SikaForce 7818 L7 195mL',               unit: 'EA',  calcQty: (s, d, lay) => lay.coreWeightKg > 0 ? Math.ceil(1 * 1.5) : 0 },
+    // dez/2026: a 7818 saía sempre 2 (REV05: ROUNDUP(1 × 1,5)) com core de
+    // qualquer tamanho. Decisão do usuário: usar a mesma conta do Sikapower 1200
+    // logo acima — 120 mm de linha × 23,33 = 2,8 cartuchos por metro da maior
+    // tela. O gatilho continua sendo "tem CORE", não a etapa Bonding, por isso
+    // aqui não entra o multiplicador de Bonding. A conta copia o NÚMERO de
+    // cartuchos; o cartucho da 7818 é de 195 mL e o do 1200 é de 400 mL.
+    { sap: '29035907', desc: 'SikaForce 7818 L7 195mL',               unit: 'EA',  calcQty: (s, d, lay) => lay.coreWeightKg > 0 ? Math.ceil(lay.maxLength * 120e-6 * 23.33) : 0 },
     { sap: '29035908', desc: 'SIKAFORCE 7800 RED (Filler)',           unit: 'EA',  calcQty: (s, d, lay) => s.Painting > 0 ? Math.ceil(lay.areaWithMarginM2 * 4 * s.Painting) : 0 },
     // Top coat: a cor sai do esquema de pintura escolhido (TOPCOAT_COLORS), não
     // mais fixa em cinza + vermelho. sap/desc são funções resolvidas pelo engine.

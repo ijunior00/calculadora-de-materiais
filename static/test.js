@@ -1269,6 +1269,46 @@
         return tally(r);
     }
 
+    function testSikaForce7818FollowsLength() {
+        console.group('Test 34: SikaForce 7818 segue o comprimento (mesma conta do Sikapower 1200)');
+        // dez/2026: a 7818 era fixa em 2 com qualquer core. Passa a usar a conta do
+        // Sikapower 1200: ROUNDUP(maior tela × 0,120 × 23,33), sem o fator Bonding,
+        // e continua saindo só quando há CORE.
+        // Maior tela = dano + 2×30 (BIAX 600) + 2×90 (TRIAX 1200); o core não soma.
+        //   300 → 540 mm  → 1,51 → 2      1000 → 1240 mm → 3,47 → 4
+        //  3000 → 3240 mm → 9,07 → 10
+        const r = [];
+        const SF7818 = '29035907', SP1200 = '29237701';
+        const withCore = [
+            { layerName: 'L1', materialType: 'BIAX', gsm: '600' },
+            { layerName: 'L2', materialType: 'TRIAX', gsm: '1200' },
+            { layerName: 'L3', materialType: 'CORE', gsm: '' },
+        ];
+        const run = (len, bonding, layers) => {
+            const steps = { Cleaning: 1, Grinding: 1, Bonding: bonding, Lamination: 1, HLU: 1, Infusion: 0, Weighing: 1, Vacuum: 1, Painting: 1, LEP: 0 };
+            const b = computeFullBOM({ rstart: 10000, rend: 10000 + len, x1: 0, x2: 600, chordRef: 'LE' }, layers, steps, 'V136', 'Middle', 3);
+            const qty = (sap) => { const it = b.chemItems.find(i => i.sap === sap); return it ? it.qty : 0; };
+            return { sf: qty(SF7818), sp: qty(SP1200) };
+        };
+        for (const [len, expected] of [[300, 2], [1000, 4], [3000, 10]]) {
+            const q = run(len, 1, withCore);
+            r.push(assertEq(`dano de ${len} mm com core: 7818 = ${expected}`, q.sf, expected));
+            r.push(assertEq(`dano de ${len} mm: 7818 igual ao Sikapower 1200 (Bonding 1)`, q.sf, q.sp));
+        }
+        // O gatilho é o core, não a etapa Bonding.
+        const noBond = run(300, 0, withCore);
+        r.push(assertEq('Bonding 0 com core: 7818 continua saindo', noBond.sf, 2));
+        r.push(assertEq('Bonding 0: Sikapower 1200 não sai', noBond.sp, 0));
+        // Bonding dobra só o Sikapower: 1,24 m × 2,7996 × 2 = 6,94 → 7.
+        const twoBond = run(1000, 2, withCore);
+        r.push(assertEq('Bonding 2 com core: 7818 não dobra', twoBond.sf, 4));
+        r.push(assertEq('Bonding 2: Sikapower 1200 dobra', twoBond.sp, 7));
+        // Sem core a 7818 não entra na lista.
+        r.push(assertEq('sem core: 7818 não sai', run(1000, 1, withCore.slice(0, 2)).sf, 0));
+        console.groupEnd();
+        return tally(r);
+    }
+
     // ── Main runner ───────────────────────────────────────────────────────────
 
     window.runBOMTests = function () {
@@ -1308,6 +1348,7 @@
             testPerLayerInfusion,
             testKitPpeFollowsTeam,
             testUD600AcrossModels,
+            testSikaForce7818FollowsLength,
         ];
         let total = { pass: 0, fail: 0 };
         for (const suite of suites) {
