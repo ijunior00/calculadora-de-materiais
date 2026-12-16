@@ -581,6 +581,9 @@ function computeFullBOM(damageData, layers, repairSteps, bladeModel, bladeRegion
         Cleaning: repairSteps.Cleaning || 0,
         Grinding: repairSteps.Grinding || 0,
         Bonding: repairSteps.Bonding || 0,
+        // Colagem com SikaForce 7818 (ex.: erosão) — etapa separada da Bonding,
+        // que é do Sikapower 1200. Ausente em listas antigas → 0.
+        Bonding7818: repairSteps.Bonding7818 || 0,
         Lamination: repairSteps.Lamination || 0,
         HLU: repairSteps.HLU || 0,
         Infusion: repairSteps.Infusion || 0,

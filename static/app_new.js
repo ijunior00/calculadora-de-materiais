@@ -670,6 +670,7 @@ function getRepairSteps() {
         Cleaning:   parseInt(document.getElementById('stepCleaning').value)   ||0,
         Grinding:   parseInt(document.getElementById('stepGrinding').value)   ||0,
         Bonding:    parseInt(document.getElementById('stepBonding').value)    ||0,
+        Bonding7818: parseInt(document.getElementById('stepBonding7818').value) ||0,
         Lamination: parseInt(document.getElementById('stepLamination').value) ||0,
         HLU:        parseInt(document.getElementById('stepHLU').value)        ||0,
         Infusion:   parseInt(document.getElementById('stepInfusion').value)   ||0,
@@ -809,7 +810,7 @@ function renderSummary() {
     // to the totals, not discovered item by item.
     const st = lastBOM.steps;
     const stepBits = [`Vacuum ×${st.Vacuum} (HLU ${st.HLU} + Infusion ${st.Infusion})`];
-    for (const k of ['Weighing', 'Painting', 'Bonding', 'LEP', 'Grinding', 'Cleaning']) if (st[k]) stepBits.push(`${k} ×${st[k]}`);
+    for (const k of ['Weighing', 'Painting', 'Bonding', 'Bonding7818', 'LEP', 'Grinding', 'Cleaning']) if (st[k]) stepBits.push(`${k === 'Bonding7818' ? 'Bonding 7818' : k} ×${st[k]}`);
     const recap = document.getElementById('inputRecap');
     if (recap) recap.innerHTML = `<b>Stack:</b> ${describeStack(layerRows)} &nbsp;·&nbsp; <b>Steps:</b> ${stepBits.join(' · ')}`;
     const warn = document.getElementById('resultWarnings');

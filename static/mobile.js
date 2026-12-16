@@ -26,7 +26,7 @@ const M = {
     docRef: null,     // selected BLADE_DOCUMENT_REFERENCES entry (optional)
     layers: [],       // [{ layerName, materialType, gsm }]
     steps: {          // sensible defaults mirroring desktop
-        Cleaning: 0, Grinding: 1, Bonding: 1, Lamination: 0,
+        Cleaning: 0, Grinding: 1, Bonding: 1, Bonding7818: 0, Lamination: 0,
         HLU: 1, Infusion: 1, Weighing: 0, Painting: 1, LEP: 0,
     },
     lastBOM: null,
@@ -35,13 +35,15 @@ const M = {
 };
 
 // Steps that commonly need a quantity > 1 (show a stepper when ON).
-const QTY_STEPS = ['Lamination', 'HLU', 'Infusion', 'Weighing', 'Bonding', 'Painting', 'LEP', 'Cleaning', 'Grinding'];
+const QTY_STEPS = ['Lamination', 'HLU', 'Infusion', 'Weighing', 'Bonding', 'Bonding7818', 'Painting', 'LEP', 'Cleaning', 'Grinding'];
 const STEP_LABELS = {
-    Cleaning: 'Cleaning', Grinding: 'Grinding', Bonding: 'Bonding',
+    Cleaning: 'Cleaning', Grinding: 'Grinding',
+    // Dois adesivos, duas etapas: cada uma puxa o seu cartucho.
+    Bonding: 'Bonding (SikaPower 1200)', Bonding7818: 'Bonding (SikaForce 7818)',
     Lamination: 'Lamination', HLU: 'HLU', Infusion: 'Infusion',
     Weighing: 'Weighing', Painting: 'Painting', LEP: 'LEP',
 };
-const STEP_ORDER = ['Cleaning', 'Grinding', 'Bonding', 'Lamination', 'HLU', 'Infusion', 'Weighing', 'Painting', 'LEP'];
+const STEP_ORDER = ['Cleaning', 'Grinding', 'Bonding', 'Bonding7818', 'Lamination', 'HLU', 'Infusion', 'Weighing', 'Painting', 'LEP'];
 const STEP_LABEL_NAMES = ['Damage', 'Layers', 'Repair steps', 'Bill of materials'];
 
 // ============================================================
@@ -694,7 +696,7 @@ function renderResults() {
     // next to the totals, not discover it item by item.
     const st = bom.steps;
     const stepBits = [`Vacuum ×${st.Vacuum} (HLU ${st.HLU} + Infusion ${st.Infusion})`];
-    for (const k of ['Weighing', 'Painting', 'Bonding', 'LEP', 'Grinding', 'Cleaning']) if (st[k]) stepBits.push(`${k} ×${st[k]}`);
+    for (const k of ['Weighing', 'Painting', 'Bonding', 'Bonding7818', 'LEP', 'Grinding', 'Cleaning']) if (st[k]) stepBits.push(`${k === 'Bonding7818' ? 'Bonding 7818' : k} ×${st[k]}`);
     document.getElementById('m-input-recap').innerHTML =
         `<b>Stack:</b> ${describeStack(M.layers)}<br><b>Steps:</b> ${stepBits.join(' · ')}`;
     document.getElementById('m-result-warnings').innerHTML = renderInputWarnings(bom.warnings);

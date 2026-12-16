@@ -694,9 +694,10 @@ async def generate_excel(data: BOMPayload):
         st = ai.get("repair_steps") or {}
         hlu, inf = int(st.get("HLU") or 0), int(st.get("Infusion") or 0)
         step_bits = [f"Vacuum {hlu + inf} (HLU {hlu} + Infusion {inf})"]
-        for k in ("Weighing", "Painting", "Bonding", "LEP", "Grinding", "Cleaning"):
+        for k in ("Weighing", "Painting", "Bonding", "Bonding7818", "LEP", "Grinding", "Cleaning"):
             if int(st.get(k) or 0):
-                step_bits.append(f"{k} {int(st[k])}")
+                label = "Bonding 7818" if k == "Bonding7818" else k
+                step_bits.append(f"{label} {int(st[k])}")
         audit_row_idx = len(info_rows)
         info_rows.append(("Layup stack", stack_txt, "Repair steps", " · ".join(step_bits)))
     r = 3

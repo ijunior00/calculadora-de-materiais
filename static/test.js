@@ -1284,8 +1284,10 @@
             { layerName: 'L2', materialType: 'TRIAX', gsm: '1200' },
             { layerName: 'L3', materialType: 'CORE', gsm: '' },
         ];
-        const run = (len, bonding, layers) => {
+        const run = (len, bonding, layers, bonding7818) => {
             const steps = { Cleaning: 1, Grinding: 1, Bonding: bonding, Lamination: 1, HLU: 1, Infusion: 0, Weighing: 1, Vacuum: 1, Painting: 1, LEP: 0 };
+            // undefined = lista antiga, sem a etapa nova: tem de se comportar como 0.
+            if (bonding7818 !== undefined) steps.Bonding7818 = bonding7818;
             const b = computeFullBOM({ rstart: 10000, rend: 10000 + len, x1: 0, x2: 600, chordRef: 'LE' }, layers, steps, 'V136', 'Middle', 3);
             const qty = (sap) => { const it = b.chemItems.find(i => i.sap === sap); return it ? it.qty : 0; };
             return { sf: qty(SF7818), sp: qty(SP1200) };
@@ -1304,7 +1306,23 @@
         r.push(assertEq('Bonding 2 com core: 7818 não dobra', twoBond.sf, 4));
         r.push(assertEq('Bonding 2: Sikapower 1200 dobra', twoBond.sp, 7));
         // Sem core a 7818 não entra na lista.
-        r.push(assertEq('sem core: 7818 não sai', run(1000, 1, withCore.slice(0, 2)).sf, 0));
+        const noCore = withCore.slice(0, 2);
+        r.push(assertEq('sem core: 7818 não sai', run(1000, 1, noCore).sf, 0));
+
+        // Etapa "Bonding (SikaForce 7818)" (dez/2026): pede 7818 em reparo sem
+        // core, como erosão. Cada etapa = 1 aplicação; o core vale mais 1.
+        //   1240 mm × 2,7996 = 3,47 → 4      × 2 = 6,94 → 7      × 3 = 10,41 → 11
+        const eros = run(1000, 0, noCore, 1);
+        r.push(assertEq('sem core, Bonding 7818 = 1: 7818 = 4', eros.sf, 4));
+        r.push(assertEq('Bonding 7818 não puxa Sikapower 1200', eros.sp, 0));
+        r.push(assertEq('sem core, Bonding 7818 = 2: 7818 = 7', run(1000, 0, noCore, 2).sf, 7));
+        r.push(assertEq('com core + Bonding 7818 = 1: soma as duas aplicações (7)', run(1000, 0, withCore, 1).sf, 7));
+        r.push(assertEq('com core + Bonding 7818 = 2: 11', run(1000, 0, withCore, 2).sf, 11));
+        r.push(assertEq('Bonding 7818 = 0 explícito: igual à lista antiga', run(1000, 1, withCore, 0).sf, 4));
+        // A etapa chega ao resultado, para o resumo de etapas e o Excel.
+        const bom7818 = computeFullBOM({ rstart: 10000, rend: 11000, x1: 0, x2: 600, chordRef: 'LE' }, noCore,
+            { Cleaning: 1, Grinding: 1, Bonding: 0, Bonding7818: 3, Lamination: 1, HLU: 1, Infusion: 0, Weighing: 1, Painting: 1, LEP: 0 }, 'V136', 'Middle', 3);
+        r.push(assertEq('bom.steps carrega Bonding7818', bom7818.steps.Bonding7818, 3));
         console.groupEnd();
         return tally(r);
     }
