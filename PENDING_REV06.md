@@ -315,3 +315,21 @@ segue na **quantidade fixa de 3** que vem da REV05.
 **O que falta:** quantos pares de Ansel por técnico (por reparo, ou a cada
 quantos dias). Com esse número, é trocar o `calcQty` dela em `PPE_ITEMS`
 ([data.js](static/data.js)) no mesmo padrão da nitrílica.
+
+
+---
+
+## Pistola para a SikaForce 7818 (`29035907`) — não definida
+
+Em dez/2026 entrou a etapa **Bonding (SikaForce 7818)** (`Bonding7818`), para
+pedir 7818 em reparo sem core, como erosão. A quantidade de cartuchos usa a
+mesma conta do Sikapower 1200.
+
+As três pistolas dispensadoras do catálogo (`VT20020580`, `29035578`,
+`20032802`) continuam saindo **só com a etapa Bonding do Sikapower 1200**. A
+etapa nova não puxa nenhuma delas de propósito: não há fonte dizendo qual
+pistola serve o cartucho de 195 mL da 7818.
+
+**O que falta:** qual pistola (item number) se usa com a 7818. Com esse dado, é
+acrescentar `s.Bonding7818 > 0` na condição do item certo em `TOOLS`
+([data.js](static/data.js)).

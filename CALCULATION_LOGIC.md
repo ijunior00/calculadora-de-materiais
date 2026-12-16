@@ -140,6 +140,7 @@ Cada etapa ativada inclui um conjunto de materiais no BOM. A quantidade é ajust
 | **Cleaning** | Álcool, satwipes, panos, sacos de lixo, ferramentas de medição |
 | **Grinding** | Discos de lixa (125/150mm), lixadeiras, disco de corte |
 | **Bonding** | Sikapower 1200, pistolas dispensadoras |
+| **Bonding7818** | SikaForce 7818 — colagem com 7818 em reparo sem core (ex.: erosão). Na tela: "Bonding (SikaForce 7818)" |
 | **Lamination** | Tesoura para fibra |
 | **HLU** | AMPREG 30, rolos, espatulas, mantas térmicas |
 | **Infusion** | PRIME 37, SPL, CFM50, consumíveis de vácuo |
@@ -274,7 +275,7 @@ Baseado nos **dias de reparo**:
 | **AMPREG 30** (resina HLU) | ROUNDUP( (pesoTecidos**HLU**×1,2 + kitsCore) / 1,26 ) | Sempre* |
 | **PRIME 37** (resina infusão) | ROUNDUP( (véu×Infusion×1,3 + pesoTecidos**infusão**×0,9×1,2) / 4 ) | Infusion |
 | **Sikapower 1200** | ROUNDUP( maxLength × 0,120m × 23,33 × Bonding ) | Bonding |
-| SikaForce 7818 | 2 | Se houver CORE |
+| **SikaForce 7818** | ROUNDUP( maxLength × 0,120m × 23,33 × aplicações ) — mesma conta do Sikapower 1200 (dez/2026; antes era fixo 2). aplicações = 1 se houver CORE + nº de etapas Bonding7818 | CORE ou Bonding7818 |
 | **SikaForce 7800** (filler) | ROUNDUP( splAreaM2 × 4 × Painting ) | Painting |
 | **TopCoat RAL7035** | ROUNDUP( splAreaM2 × 0,4 × Painting × 2 ) | Painting |
 | **TopCoat RAL3020** | ROUNDUP( splAreaM2 × 0,4 × Painting × 2 ) | Painting |

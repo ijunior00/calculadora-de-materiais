@@ -375,8 +375,12 @@
                         <input type="number" id="stepGrinding" class="form-input-sm" value="1" min="0" oninput="onRepairStepsChange()">
                     </div>
                     <div class="repair-step-row">
-                        <label>Bonding <span class="step-info" tabindex="0" data-note="No comments."><i class="bi bi-info-circle"></i></span></label>
+                        <label>Bonding (SikaPower 1200) <span class="step-info" tabindex="0" data-note="Bonding with SikaPower 1200. Adds the dispensing guns."><i class="bi bi-info-circle"></i></span></label>
                         <input type="number" id="stepBonding" class="form-input-sm" value="1" min="0" oninput="onRepairStepsChange()">
+                    </div>
+                    <div class="repair-step-row">
+                        <label>Bonding (SikaForce 7818) <span class="step-info" tabindex="0" data-note="Bonding with SikaForce 7818, e.g. erosion repairs. Adds 7818 cartridges even when the repair has no core."><i class="bi bi-info-circle"></i></span></label>
+                        <input type="number" id="stepBonding7818" class="form-input-sm" value="0" min="0" oninput="onRepairStepsChange()">
                     </div>
                     <div class="repair-step-row">
                         <label>Lamination <span class="step-info" tabindex="0" data-note="Consider fabrics preparation and/or fabrics lay down for infusion process."><i class="bi bi-info-circle"></i></span></label>
